@@ -52,9 +52,11 @@ nav.views button[aria-current="true"]{color:var(--ink);border-bottom-color:var(-
 .rail{width:290px;flex:none}
 .results{flex:1;min-width:0;max-width:74ch}
 
-.searchrow{display:flex;gap:.5rem;margin-bottom:1.1rem}
+.searchrow{display:flex;gap:.5rem;margin-bottom:1.1rem;position:relative}
+.searchicon{position:absolute;left:.75rem;top:50%;translate:0 -50%;width:1rem;height:1rem;
+  color:var(--muted);pointer-events:none}
 .searchrow input{flex:1;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);
-  padding:.55rem .75rem;font:inherit;border-radius:3px}
+  padding:.55rem .75rem .55rem 2.3rem;font:inherit;border-radius:3px}
 .searchrow input::placeholder{color:var(--muted)}
 
 .railnote{font-size:.76rem;color:var(--muted);margin:0 0 .9rem;line-height:1.45}
@@ -70,11 +72,12 @@ nav.views button[aria-current="true"]{color:var(--ink);border-bottom-color:var(-
 .facet.zero{opacity:.42}
 details.fgroup{margin:.1rem 0}
 details.fgroup summary{list-style:none;display:flex;align-items:baseline;gap:.45rem;cursor:pointer;padding:.13rem 0;font-size:.85rem}
-details.fgroup summary::before{content:"›";color:var(--muted);width:.7em;flex:none;transition:rotate .12s;translate:0 -1px;rotate:0deg}
+details.fgroup summary::before{content:"›";color:var(--accent);font-weight:700;font-size:1.2em;
+  width:.75em;flex:none;transition:rotate .12s;translate:0 -2px;rotate:0deg}
 details.fgroup[open] summary::before{rotate:90deg}
 details.fgroup summary .n{color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-variant-numeric:tabular-nums}
 details.fgroup summary label{flex:1;cursor:pointer}
-.fchildren{padding-left:1.15rem;border-left:1px solid var(--line);margin-left:.3rem}
+.fchildren{padding-left:1.6rem;border-left:2px solid var(--line-strong);margin-left:.45rem;margin-top:.15rem}
 
 .active-filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
 .afchip{display:inline-flex;align-items:center;gap:.35rem;background:var(--accent-soft);color:var(--ink);
@@ -119,20 +122,9 @@ article.hit{border-bottom:1px solid var(--line);padding:1.15rem 0}
 .solo-note{background:var(--accent-soft);border:1px solid var(--accent);border-radius:3px;padding:.5rem .8rem;
   font-size:.82rem;margin-bottom:1rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
 
-/* Papers view */
-.pwrap{max-width:1200px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
-.pwrap h2,.awrap h2{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.25rem;margin:.2rem 0 1rem}
-.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
-table.papers{border-collapse:collapse;width:100%;font-size:.83rem;min-width:720px}
-table.papers th{text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
-  border-bottom:2px solid var(--ink);padding:.55rem .75rem;background:var(--surface)}
-table.papers td{border-bottom:1px solid var(--line);padding:.55rem .75rem;vertical-align:top}
-table.papers tr:last-child td{border-bottom:none}
-table.papers .cnt{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;text-align:right}
-table.papers .ti{font-style:italic}
-table.papers button{color:var(--accent);font-size:.78rem;white-space:nowrap}
 
 /* About view */
+.awrap h2{font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:1.25rem;margin:.2rem 0 1rem}
 .awrap{max-width:72ch;margin:0 auto;padding:1.5rem 1.25rem 4rem}
 .awrap p{max-width:65ch}
 .awrap .q{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:1rem 0;max-width:62ch}
@@ -140,6 +132,8 @@ table.papers button{color:var(--accent);font-size:.78rem;white-space:nowrap}
 .awrap .q .qq{font-family:'Source Serif 4',Georgia,serif;font-size:1rem}
 .awrap .q .qa{color:var(--muted);font-size:.85rem}
 .klabel{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:2rem 0 .4rem}
+.refs{margin:.4rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.refs li{font-size:.85rem;color:var(--muted);padding-left:1.4rem;text-indent:-1.4rem;max-width:70ch}
 
 .toast{position:fixed;left:50%;bottom:1.5rem;translate:-50% 0;background:var(--ink);color:var(--ground);
   padding:.5rem 1rem;border-radius:3px;font-size:.82rem;opacity:0;pointer-events:none;transition:opacity .18s}
@@ -166,7 +160,6 @@ footer.foot{border-top:1px solid var(--line);color:var(--muted);font-size:.76rem
   </div>
   <nav class="views" id="viewnav">
     <button data-view="search" aria-current="true">Search findings</button>
-    <button data-view="papers">Papers</button>
     <button data-view="about">About &amp; methodology</button>
   </nav>
 </header>
@@ -178,7 +171,8 @@ footer.foot{border-top:1px solid var(--line);color:var(--muted);font-size:.76rem
   </aside>
   <main class="results">
     <div class="searchrow">
-      <input id="q" type="search" placeholder="Search findings, paper titles, authors…" aria-label="Search findings">
+      <svg class="searchicon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><line x1="15.3" y1="15.3" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search" aria-label="Search findings">
     </div>
     <div id="solo-note"></div>
     <div class="active-filters" id="afrow"></div>
@@ -189,7 +183,7 @@ footer.foot{border-top:1px solid var(--line);color:var(--muted);font-size:.76rem
         <select id="sortsel">
           <option value="id">Default order</option>
           <option value="dis">Disability type</option>
-          <option value="age">Age category</option>
+          <option value="age">Age group</option>
           <option value="out">Employment outcomes</option>
           <option value="det">Determinants</option>
         </select>
@@ -199,14 +193,6 @@ footer.foot{border-top:1px solid var(--line);color:var(--muted);font-size:.76rem
     </div>
     <div id="hits"></div>
   </main>
-</div>
-
-<div id="view-papers" class="pwrap" hidden>
-  <h2>Source papers</h2>
-  <div class="tscroll"><table class="papers">
-    <thead><tr><th>Citation</th><th style="text-align:right">Findings</th><th></th></tr></thead>
-    <tbody id="ptbody"></tbody>
-  </table></div>
 </div>
 
 <div id="view-about" class="awrap" hidden>
@@ -221,6 +207,8 @@ footer.foot{border-top:1px solid var(--line);color:var(--muted);font-size:.76rem
   <div class="q"><p class="qq">1 · Who is the primary user?</p><p class="qa">This layout is aimed at grant writers and systematic reviewers. Does that match intent?</p></div>
   <div class="q"><p class="qq">2 · Should findings carry an evidence-strength indicator?</p><p class="qa">The "n papers" badge on each finding is a stand-in. Paper count? Rigor-score rollup? Nothing?</p></div>
   <div class="q"><p class="qq">3 · Sorting and multi-tags</p><p class="qa">Sorting by determinant is unambiguous, since each finding has exactly one. When sorting by outcome, disability, or age, a finding with several tags is grouped under its first tag in variable-list order. Is that right, or should it appear once per tag?</p></div>
+  <p class="klabel">Source papers</p>
+  <ul class="refs" id="refs"></ul>
 </div>
 
 <footer class="foot">Preview · compiled from the 12-04-26 tagged workbook · Employment Determinants Database · CeKTER (Boston University &amp; UMass Chan Medical School) · NIDILRR grant KT&nbsp;R-1</footer>
@@ -248,35 +236,27 @@ function initData(data){
   ORDER.out = new Map(Object.values(OUT_GROUPS).flat().map((v, i) => [v, i]));
   ORDER.dis = new Map(DIS.map((v, i) => [v, i]));
   ORDER.age = new Map(AGES.map((v, i) => [v, i]));
-  BULLETS.forEach(b => {
-    b._text = (b.t + ' ' + b.p.map(id => { const pp = PMAP[id]; return pp ? pp.ti + ' ' + pp.au : id; }).join(' ')).toLowerCase();
-  });
+  BULLETS.forEach(b => { b._text = b.t.toLowerCase(); });
   if (window.lunr){
     LIDX = lunr(function(){
       this.ref('id');
-      this.field('t', {boost: 4});
-      this.field('refs');
-      BULLETS.forEach(b => this.add({id: b.id, t: b.t,
-        refs: b.p.map(id => { const pp = PMAP[id]; return pp ? pp.ti + ' ' + pp.au + ' ' + pp.jo : id; }).join(' ')}));
+      this.field('t');
+      BULLETS.forEach(b => this.add({id: b.id, t: b.t}));
     });
   }
 }
 
 /* ---------- state ---------- */
-const S = { q:'', det:new Set(), detG:new Set(), out:new Set(), outG:new Set(),
-            dis:new Set(), age:new Set(), paper:new Set(), view:'search', solo:null,
-            sort:'id', dir:1 };
+const S = { q:'', det:new Set(), out:new Set(), dis:new Set(), age:new Set(),
+            view:'search', solo:null, sort:'id', dir:1 };
 
 /* ---------- matching ---------- */
 function dimPass(b, dim){
   switch(dim){
-    case 'det': return (S.det.size===0 && S.detG.size===0) ||
-      b.det.some(d => S.det.has(d) || S.detG.has(DG[d]));
-    case 'out': return (S.out.size===0 && S.outG.size===0) ||
-      b.out.some(o => S.out.has(o) || S.outG.has(OG[o]));
+    case 'det': return S.det.size===0 || b.det.some(d => S.det.has(d));
+    case 'out': return S.out.size===0 || b.out.some(o => S.out.has(o));
     case 'dis': return S.dis.size===0 || b.dis.some(d => S.dis.has(d));
     case 'age': return S.age.size===0 || b.age.some(a => S.age.has(a));
-    case 'paper': return S.paper.size===0 || b.p.some(id => S.paper.has(id));
   }
 }
 let searchIds = null; // null = no active query
@@ -313,7 +293,7 @@ function searchPass(b){
 function matches(b, skipDim){
   if (S.solo) return b.id === S.solo;
   if (!searchPass(b)) return false;
-  for (const dim of ['det','out','dis','age','paper'])
+  for (const dim of ['det','out','dis','age'])
     if (dim !== skipDim && !dimPass(b, dim)) return false;
   return true;
 }
@@ -327,14 +307,14 @@ function facetRow(dim, v, set, isGroup){
     <input type="checkbox" id="${id}" data-dim="${dim}" data-group="${isGroup?1:''}" data-v="${esc(v)}" ${checked?'checked':''}>
     <label for="${id}">${esc(v)}</label></div>`;
 }
-function hierDim(title, dim, groups, setG, setS){
+function hierDim(title, dim, groups, setS){
   let h = `<div class="dim"><h3>${title}${anySel(dim)?` <button class="clr" data-clear="${dim}">clear</button>`:''}</h3>`;
   for (const [g, specs] of Object.entries(groups)){
     if (specs.length === 1 && specs[0] === g){ h += facetRow(dim, g, setS, false); continue; }
     const gid = 'f_'+dim+'G_'+g.replace(/\W+/g,'_');
-    const open = specs.some(s0 => setS.has(s0)) || setG.has(g);
-    h += `<details class="fgroup"${open?' open':''}><summary>
-      <input type="checkbox" id="${gid}" data-dim="${dim}" data-group="1" data-v="${esc(g)}" ${setG.has(g)?'checked':''}>
+    const nSel = specs.filter(s0 => setS.has(s0)).length;
+    h += `<details class="fgroup"${nSel>0?' open':''}><summary>
+      <input type="checkbox" id="${gid}" data-grouptoggle="1" data-dim="${dim}" data-g="${esc(g)}"${nSel===specs.length?' checked':''}${nSel>0&&nSel<specs.length?' data-ind="1"':''}>
       <label for="${gid}">${esc(g)}</label></summary>
       <div class="fchildren">${specs.map(s0 => facetRow(dim, s0, setS, false)).join('')}</div></details>`;
   }
@@ -344,28 +324,20 @@ function flatDim(title, dim, values, set){
   return `<div class="dim"><h3>${title}${anySel(dim)?` <button class="clr" data-clear="${dim}">clear</button>`:''}</h3>` +
     values.map(v => facetRow(dim, v, set, false)).join('') + '</div>';
 }
-function anySel(dim){
-  if (dim==='det') return S.det.size || S.detG.size;
-  if (dim==='out') return S.out.size || S.outG.size;
-  return S[dim] && S[dim].size;
-}
+function anySel(dim){ return S[dim] && S[dim].size; }
 function renderRail(){
   document.getElementById('rail-root').innerHTML =
     flatDim('Disability type', 'dis', DIS, S.dis) +
-    flatDim('Age category', 'age', AGES, S.age) +
-    hierDim('Employment outcomes', 'out', OUT_GROUPS, S.outG, S.out) +
-    hierDim('Determinants', 'det', DET_GROUPS, S.detG, S.det);
+    flatDim('Age group', 'age', AGES, S.age) +
+    hierDim('Employment outcomes', 'out', OUT_GROUPS, S.out) +
+    hierDim('Determinants', 'det', DET_GROUPS, S.det);
+  document.querySelectorAll('#rail-root [data-ind]').forEach(cb => cb.indeterminate = true);
 }
 
 /* ---------- rendering: active filter chips ---------- */
 function chip(kind, v, dim, isGroup, dataV){
   return `<span class="afchip"><span class="k">${kind}</span><b>${esc(v)}</b>
     <button class="x" data-dim="${dim}" data-group="${isGroup?1:''}" data-v="${esc(dataV ?? v)}" aria-label="Remove filter ${esc(v)}">×</button></span>`;
-}
-function shortRef(id){
-  const pp = PMAP[id]; if (!pp) return id;
-  const parts = pp.au.split(',');
-  return parts[0] + (parts.length > 2 ? ' et al.' : '') + ' (' + pp.yr + ')';
 }
 function fullCiteHtml(pp){
   let h = `${esc(pp.au)} (${esc(pp.yr)}). ${esc(pp.ti)}. <i>${esc(pp.jo)}`;
@@ -375,15 +347,25 @@ function fullCiteHtml(pp){
   if (pp.pg) h += `, ${esc(pp.pg)}`;
   return h + '.';
 }
+function groupedChips(kind, gkind, dim, groups, set){
+  let h = '';
+  const shown = new Set();
+  for (const [g, specs] of Object.entries(groups)){
+    if (specs.length > 1 && specs.every(s0 => set.has(s0))){
+      h += `<span class="afchip"><span class="k">${gkind}</span><b>${esc(dim==='det' ? shortG(g) : g)}</b>
+    <button class="x" data-gclear="${esc(g)}" data-dim="${dim}" aria-label="Remove group filter ${esc(g)}">×</button></span>`;
+      specs.forEach(s0 => shown.add(s0));
+    }
+  }
+  set.forEach(v => { if (!shown.has(v)) h += chip(kind, v, dim, false); });
+  return h;
+}
 function renderChips(){
   let h = '';
   S.dis.forEach(v => h += chip('disability', v, 'dis', false));
   S.age.forEach(v => h += chip('age', v, 'age', false));
-  S.outG.forEach(v => h += chip('outcome grp', v, 'out', true));
-  S.out.forEach(v => h += chip('outcome', v, 'out', false));
-  S.detG.forEach(v => h += chip('det grp', v, 'det', true));
-  S.det.forEach(v => h += chip('det', v, 'det', false));
-  S.paper.forEach(v => h += chip('paper', shortRef(v), 'paper', false, v));
+  h += groupedChips('outcome', 'outcome domain', 'out', OUT_GROUPS, S.out);
+  h += groupedChips('det', 'det group', 'det', DET_GROUPS, S.det);
   document.getElementById('afrow').innerHTML = h;
 }
 
@@ -430,8 +412,7 @@ function hitHtml(b){
   </article>`;
 }
 function anyFilter(){
-  return !!(S.q || S.solo || S.det.size || S.detG.size || S.out.size || S.outG.size ||
-            S.dis.size || S.age.size || S.paper.size);
+  return !!(S.q || S.solo || S.det.size || S.out.size || S.dis.size || S.age.size);
 }
 function renderHits(){
   if (!anyFilter()){
@@ -447,7 +428,7 @@ function renderHits(){
   document.getElementById('sortnote').hidden = (S.sort === 'id' || S.sort === 'det');
   const root = document.getElementById('hits');
   if (!rows.length){
-    root.innerHTML = `<p class="empty">No findings match the current filters. Filters combine with <em>and</em> across dimensions — try removing one, or clearing the search box.</p>`;
+    root.innerHTML = `<p class="empty">No findings match the current filters.</p>`;
     return;
   }
   let h = '', lastTag;
@@ -469,39 +450,36 @@ function renderSolo(){
     <button class="x" id="clearsolo" style="color:var(--accent)">Show all findings</button></div>` : '';
 }
 
-/* ---------- papers view ---------- */
-function renderPapers(){
-  const counts = {}; BULLETS.forEach(b => b.p.forEach(id => counts[id] = (counts[id]||0)+1));
-  document.getElementById('ptbody').innerHTML = PAPERS.map(p => `
-    <tr><td>${fullCiteHtml(p)}</td>
-    <td class="cnt">${counts[p.id]||0}</td>
-    <td>${counts[p.id] ? `<button data-paper="${esc(p.id)}">view findings →</button>` : ''}</td></tr>`).join('');
+/* ---------- reference list (About) ---------- */
+function renderRefs(){
+  const sorted = [...PAPERS].sort((a, b) =>
+    (a.au + ' ' + a.yr).localeCompare(b.au + ' ' + b.yr, 'en', {sensitivity: 'base'}));
+  document.getElementById('refs').innerHTML = sorted.map(q => `<li>${fullCiteHtml(q)}</li>`).join('');
 }
 
 /* ---------- hash permalinks ---------- */
-let squelch = false;
 function writeHash(){
   const u = new URLSearchParams();
   if (S.q) u.set('q', S.q);
   const put = (k, set) => { if (set.size) u.set(k, [...set].join('~')); };
-  put('dg', S.detG); put('d', S.det); put('og', S.outG); put('o', S.out);
-  put('dis', S.dis); put('age', S.age); put('p', S.paper);
+  put('d', S.det); put('o', S.out);
+  put('dis', S.dis); put('age', S.age);
   if (S.solo) u.set('b', S.solo);
   if (S.view !== 'search') u.set('view', S.view);
   if (S.sort !== 'id') u.set('srt', S.sort);
   if (S.dir !== 1) u.set('dir', 'desc');
-  squelch = true;
-  location.hash = u.toString() ? '#' + u.toString() : '';
-  setTimeout(() => squelch = false, 0);
+  // replaceState keeps the URL in sync without scrolling or firing hashchange
+  history.replaceState(null, '', u.toString() ? '#' + u.toString()
+                                              : location.pathname + location.search);
 }
 function readHash(){
   const u = new URLSearchParams(location.hash.slice(1));
   S.q = u.get('q') || '';
   const grab = (k) => new Set((u.get(k)||'').split('~').filter(Boolean));
-  S.detG = grab('dg'); S.det = grab('d'); S.outG = grab('og'); S.out = grab('o');
-  S.dis = grab('dis'); S.age = grab('age'); S.paper = grab('p');
+  S.det = grab('d'); S.out = grab('o');
+  S.dis = grab('dis'); S.age = grab('age');
   S.solo = u.get('b') || null;
-  S.view = u.get('view') || 'search';
+  S.view = u.get('view') === 'about' ? 'about' : 'search';
   S.sort = u.get('srt') || 'id';
   S.dir = u.get('dir') === 'desc' ? -1 : 1;
   document.getElementById('q').value = S.q;
@@ -512,7 +490,7 @@ function readHash(){
 
 /* ---------- view switching + full render ---------- */
 function renderView(){
-  for (const v of ['search','papers','about'])
+  for (const v of ['search','about'])
     document.getElementById('view-'+v).hidden = (v !== S.view);
   document.querySelectorAll('#viewnav button').forEach(b =>
     b.setAttribute('aria-current', b.dataset.view === S.view ? 'true' : 'false'));
@@ -523,16 +501,18 @@ function renderAll(pushHash=true){
 }
 
 /* ---------- events ---------- */
-function setOf(dim, isGroup){
-  if (dim==='det') return isGroup ? S.detG : S.det;
-  if (dim==='out') return isGroup ? S.outG : S.out;
-  return S[dim];
-}
+function setOf(dim){ return S[dim]; }
 document.addEventListener('change', e => {
   const cb = e.target.closest('input[type="checkbox"][data-dim]');
   if (cb){
-    const set = setOf(cb.dataset.dim, !!cb.dataset.group);
-    cb.checked ? set.add(cb.dataset.v) : set.delete(cb.dataset.v);
+    const set = setOf(cb.dataset.dim);
+    if (cb.dataset.grouptoggle){
+      const groups = cb.dataset.dim === 'det' ? DET_GROUPS : OUT_GROUPS;
+      const specs = groups[cb.dataset.g] || [];
+      cb.checked ? specs.forEach(s0 => set.add(s0)) : specs.forEach(s0 => set.delete(s0));
+    } else {
+      cb.checked ? set.add(cb.dataset.v) : set.delete(cb.dataset.v);
+    }
     S.solo = null;
     renderAll(); return;
   }
@@ -550,20 +530,16 @@ document.addEventListener('click', e => {
   }
   const clr = t.closest('[data-clear]');
   if (clr){
-    const d = clr.dataset.clear;
-    if (d==='det'){ S.det.clear(); S.detG.clear(); }
-    else if (d==='out'){ S.out.clear(); S.outG.clear(); }
-    else S[d].clear();
+    S[clr.dataset.clear].clear();
     renderAll(); return;
   }
-  const tag = t.closest('.tag[data-dim], .afchip .x[data-dim], [data-paper]');
+  const tag = t.closest('.tag[data-dim], .afchip .x[data-dim]');
   if (tag){
-    if (tag.dataset.paper !== undefined && tag.dataset.paper !== ''){
-      S.paper.add(tag.dataset.paper); S.view = 'search'; S.solo = null; renderAll();
-      window.scrollTo({top:0}); return;
-    }
-    const set = setOf(tag.dataset.dim, !!tag.dataset.group);
-    if (tag.classList.contains('x')) set.delete(tag.dataset.v);
+    const set = setOf(tag.dataset.dim);
+    if (tag.dataset.gclear){
+      const groups = tag.dataset.dim === 'det' ? DET_GROUPS : OUT_GROUPS;
+      (groups[tag.dataset.gclear] || []).forEach(s0 => set.delete(s0));
+    } else if (tag.classList.contains('x')) set.delete(tag.dataset.v);
     else { set.add(tag.dataset.v); S.solo = null; }
     renderAll(); return;
   }
@@ -572,14 +548,13 @@ document.getElementById('q').addEventListener('input', e => {
   S.q = e.target.value; updateSearch(); S.solo = null; renderAll();
 });
 window.addEventListener('hashchange', () => {
-  if (squelch) return;
   readHash(); renderAll(false);
 });
 
 /* ---------- init ---------- */
 fetch('data/edd-data.json')
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then(data => { initData(data); readHash(); renderPapers(); renderAll(false); })
+  .then(data => { initData(data); readHash(); renderRefs(); renderAll(false); })
   .catch(err => {
     document.getElementById('rescount').textContent = '';
     document.getElementById('hits').innerHTML =
